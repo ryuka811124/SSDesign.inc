@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, UserRound } from "lucide-react";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { ServiceMenu } from "./ServiceMenu";
-import { mainNav, myPageUrl } from "@/data/navigation";
+import { mainNav } from "@/data/navigation";
 import type { NavItem } from "@/types";
 
 /** Clear over the landing page's first view, solid navy everywhere else and after scrolling. */
@@ -70,13 +70,14 @@ export function Header() {
               </ul>
             </nav>
           </MotionConfig>
-          <a
-            href={myPageUrl}
-            className="mr-1 flex items-center gap-1 whitespace-nowrap px-2 font-en text-xs font-medium text-mist transition-colors hover:text-white xl:ml-4 xl:mr-6"
+          <Link
+            href="/login"
+            aria-current={pathname === "/login" ? "page" : undefined}
+            className="mr-1 flex items-center gap-1.5 whitespace-nowrap px-2 font-en text-xs font-medium text-mist transition-colors hover:text-white aria-[current]:text-aqua xl:ml-4 xl:mr-6"
           >
+            <UserRound aria-hidden className="size-4" strokeWidth={1.75} />
             MY PAGE
-            <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={1.75} />
-          </a>
+          </Link>
           <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} className="head-cta">
             <span aria-hidden className="head-cta-plate" />
             <span className="relative leading-none">

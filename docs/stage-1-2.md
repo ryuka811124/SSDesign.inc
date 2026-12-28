@@ -34,7 +34,7 @@ Not published anywhere, so not used: telephone, postal code, founding year, repr
 ## Decisions
 
 - **NEWS and INFORMATION** both open `/news` on the existing site. They become one section, NEWS.
-- **MY PAGE** links to the existing login, `https://ssdgn.info/login`. No login is built here. If this
+- **MY PAGE**: superseded by `docs/revision-4.md`. At first it linked to `https://ssdgn.info/login`. No login is built here. If this
   site replaces ssdgn.info on the same domain, that WordPress login needs a new address first.
 - **Video production** has no real page (`/movie` holds dummy text). It is mentioned in the service text only.
 - **Hokkaido Prion sticker** is commented out on the live `/tirasi` page, so it is not shown.

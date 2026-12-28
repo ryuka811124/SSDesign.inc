@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ContactBand } from "@/components/layout/ContactBand";
 import { Crumbs } from "@/components/ui/Crumbs";
-import { interiorImage, interiorProjects } from "@/data/interior";
+import { interiorImage, interiorPhotos, interiorProjects } from "@/data/interior";
 import { pageMeta } from "@/lib/page";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,6 +22,7 @@ export default async function InteriorProjectPage({ params }: Props) {
   const { slug } = await params;
   const i = interiorProjects.findIndex((x) => x.slug === slug);
   const p = interiorProjects[i];
+  const photos = interiorPhotos(slug);
   const prev = interiorProjects[i - 1];
   const next = interiorProjects[i + 1];
   return (
@@ -32,17 +33,18 @@ export default async function InteriorProjectPage({ params }: Props) {
           <h1 className="text-[clamp(2.25rem,6vw,5.5rem)] font-bold leading-[1.12] tracking-[-0.03em]">{p.name}</h1>
           {p.description && <div>{p.description.map((d) => <p key={d}>{d}</p>)}</div>}
         </div>
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {Array.from({ length: p.images }, (_, n) => (
-            <li key={n}>
+        <p className="mb-4 text-sm text-text-sub">写真 {photos.length}枚</p>
+        <ul className="grid grid-flow-dense grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          {photos.map(([w, h], n) => (
+            <li key={n} className={h > w ? "sm:row-span-2" : ""}>
               <Image
                 src={interiorImage(p.slug, n + 1)}
-                alt={`${p.name}の内装写真 ${n + 1}`}
-                width={p.width}
-                height={p.height}
+                alt={`${p.name}の写真 ${n + 1}`}
+                width={w}
+                height={h}
                 loading={n ? "lazy" : "eager"}
-                sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw"
-                className="w-full"
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
+                className={`w-full object-cover ${h > w ? "sm:h-full" : "aspect-[3/2]"}`}
               />
             </li>
           ))}

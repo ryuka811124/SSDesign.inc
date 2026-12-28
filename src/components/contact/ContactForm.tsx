@@ -12,6 +12,8 @@ type Step = "input" | "confirm" | "done";
 const labels: [keyof InquiryInput, string][] = [
   ["company", "会社名"],
   ["name", "担当者名"],
+  ["postal", "郵便番号"],
+  ["address", "ご住所"],
   ["email", "メールアドレス"],
   ["tel", "電話番号"],
   ["category", "ご相談の種類"],
@@ -35,7 +37,7 @@ export function ContactForm() {
   const first = useRef(true);
   const { register, handleSubmit, formState: { errors } } = useForm<InquiryInput, unknown, Inquiry>({
     resolver: zodResolver(inquirySchema),
-    defaultValues: { company: "", name: "", email: "", tel: "", message: "", website: "" },
+    defaultValues: { company: "", name: "", postal: "", address: "", email: "", tel: "", message: "", website: "" },
   });
 
   useEffect(() => {
@@ -114,6 +116,10 @@ export function ContactForm() {
       <h2 ref={heading} tabIndex={-1} className="sr-only">お問い合わせフォーム</h2>
       {wrap("company", true, <input type="text" autoComplete="organization" required className={field} {...props("company")} />)}
       {wrap("name", true, <input type="text" autoComplete="name" required className={field} {...props("name")} />)}
+      <div className="grid gap-7 md:grid-cols-[1fr_2fr]">
+        {wrap("postal", false, <input type="text" inputMode="numeric" autoComplete="postal-code" className={field} {...props("postal")} />)}
+        {wrap("address", false, <input type="text" autoComplete="street-address" className={field} {...props("address")} />)}
+      </div>
       <div className="grid gap-7 md:grid-cols-2">
         {wrap("email", true, <input type="email" autoComplete="email" required className={field} {...props("email")} />)}
         {wrap("tel", false, <input type="tel" autoComplete="tel" className={field} {...props("tel")} />)}

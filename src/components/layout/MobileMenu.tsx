@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
-import { mainNav, myPageUrl } from "@/data/navigation";
+import { mainNav } from "@/data/navigation";
 import { services } from "@/data/services";
 
 /** Native modal dialog: the browser supplies the focus trap, Escape and inert background. */
@@ -84,13 +84,13 @@ export function MobileMenu({ pathname }: { pathname: string }) {
           <div className="mt-8" onClick={close}>
             <Button href="/contact" variant="bright" className="w-full">お問い合わせ</Button>
           </div>
-          <a
-            href={myPageUrl}
-            className="mt-4 inline-flex min-h-11 items-center gap-1 font-en text-sm font-medium text-mist"
-          >
-            MY PAGE
-            <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.75} />
-          </a>
+          <div className="mt-6 flex flex-wrap gap-x-8 text-sm text-mist">
+            <Link href="/login" onClick={close} className="inline-flex min-h-11 items-center gap-2 font-en font-medium">
+              <UserRound aria-hidden className="size-4" strokeWidth={1.75} />
+              MY PAGE
+            </Link>
+            <Link href="/mypage" onClick={close} className="inline-flex min-h-11 items-center">マイページの使い方</Link>
+          </div>
         </nav>
       </dialog>
     </div>

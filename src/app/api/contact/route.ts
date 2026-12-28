@@ -42,7 +42,7 @@ export async function POST(request: Request) {
   const { RESEND_API_KEY, CONTACT_TO, CONTACT_FROM } = process.env;
   if (!RESEND_API_KEY || !CONTACT_TO || !CONTACT_FROM) return reply(503, "not_configured");
 
-  const text = [`会社名: ${d.company}`, `担当者名: ${d.name}`, `メール: ${d.email}`, `電話番号: ${d.tel || "未記入"}`, `ご相談の種類: ${d.category}`, "", d.message].join("\n");
+  const text = [`会社名: ${d.company}`, `担当者名: ${d.name}`, `メール: ${d.email}`, `郵便番号: ${d.postal || "未記入"}`, `ご住所: ${d.address || "未記入"}`, `電話番号: ${d.tel || "未記入"}`, `ご相談の種類: ${d.category}`, "", d.message].join("\n");
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",

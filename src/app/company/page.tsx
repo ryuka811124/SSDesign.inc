@@ -16,6 +16,9 @@ export default function CompanyPage() {
           <p className="mt-6 max-w-[36em] text-lead font-bold leading-[1.8]">
             お客様と一緒に、さまざまな視点から考え、ゼロから形にしていく。その積み重ねが、私たちの考えるデザインです。
           </p>
+          <p lang="en" className="mt-6 max-w-[46rem] font-en text-[0.9375rem] leading-[1.8] text-text-sub">
+            We work together with our clients to think about various perspectives, such as how to express and communicate their ideas, and how to develop them, in order to “increase results.” Together with our clients, we think about these issues from various perspectives, and take shape from scratch. This process of accumulation is what we call “design as we see it.”
+          </p>
         </div>
       </div>
       <div className="site-container -mt-20 md:-mt-32">

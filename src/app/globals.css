@@ -363,6 +363,38 @@ dialog.menu[open] {
   transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1);
 }
 
+/* My Page: the login picture's slanted edge with its blue band, and the field and progress accents. */
+@media (min-width: 64rem) {
+  .login-photo {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 6rem) 100%, 0 100%);
+  }
+  .login-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-blue);
+    clip-path: polygon(calc(100% - 1.25rem) 0, 100% 0, calc(100% - 6rem) 100%, calc(100% - 7.25rem) 100%);
+  }
+}
+.login-line {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--color-blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out-soft);
+}
+.peer:focus ~ .login-line {
+  transform: scaleX(1);
+}
+.progress-now {
+  background: linear-gradient(90deg, #fff 0 0.75rem, var(--color-navy) 0 1rem, var(--color-blue) 0);
+}
+.topic > summary::-webkit-details-marker {
+  display: none;
+}
+
 .link-line {
   background: linear-gradient(currentColor, currentColor) 100% calc(50% + 0.85em) / 0 1px no-repeat;
   transition: background-size 0.45s var(--ease-out-soft);

@@ -8,5 +8,5 @@ export const mainNav: NavItem[] = [
   { label: "INTERIOR", ja: "内装デザイン", href: "/interior" },
 ];
 
-/** The existing client login on ssdgn.info. This project has no login of its own. */
-export const myPageUrl = "https://ssdgn.info/login";
+/** The login that clients use today. This project has no login of its own (see /login). */
+export const currentLoginUrl = "https://ssdgn.info/login";

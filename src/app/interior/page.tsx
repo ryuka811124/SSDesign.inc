@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ContactBand } from "@/components/layout/ContactBand";
 import { Crumbs } from "@/components/ui/Crumbs";
 import { HoverVeil } from "@/components/ui/HoverVeil";
-import { interiorImage, interiorProjects } from "@/data/interior";
+import { interiorImage, interiorPhotos, interiorProjects } from "@/data/interior";
 import { pageMeta } from "@/lib/page";
 
 export const metadata = pageMeta("/interior", "内装デザイン", "札幌・小樽の民泊、賃貸物件、店舗など、SPEED STICK DESIGNSが手がけた内装デザインの実績をご紹介します。");
@@ -27,10 +27,13 @@ export default function InteriorPage() {
             <li key={p.slug}>
               <Link href={`/interior/${p.slug}`} className="group block">
                 <span className="relative block overflow-hidden">
-                  <Image src={interiorImage(p.slug)} alt="" width={p.width} height={p.height} sizes="(min-width: 1024px) 28vw, 45vw" className="aspect-[3/2] zoom w-full object-cover" />
+                  <Image src={interiorImage(p.slug)} alt="" width={interiorPhotos(p.slug)[0][0]} height={interiorPhotos(p.slug)[0][1]} sizes="(min-width: 1024px) 28vw, 45vw" className="aspect-[3/2] zoom w-full object-cover" />
                   <HoverVeil />
                 </span>
-                <span className="mt-3 block font-bold leading-snug group-hover:text-aqua md:text-lg">{p.name}</span>
+                <span className="mt-3 flex items-baseline justify-between gap-3">
+                  <span className="font-bold leading-snug group-hover:text-aqua md:text-lg">{p.name}</span>
+                  <span className="shrink-0 text-xs text-mist">写真{interiorPhotos(p.slug).length}枚</span>
+                </span>
               </Link>
             </li>
           ))}

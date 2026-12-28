@@ -15,6 +15,8 @@ export type NavItem = { label: string; ja: string; href: string; hasServices?: b
 
 export type Work = {
   client: string;
+  /** Romanised name, as on ssdgn.info. */
+  en: string;
   category: string;
   industry: string;
   period: string;
@@ -29,9 +31,6 @@ export type InteriorProject = {
   name: string;
   /** Wording from the company's own announcements; absent where none was published. */
   description?: string[];
-  images: number;
-  width: number;
-  height: number;
 };
 
 export type NewsEntry = {
