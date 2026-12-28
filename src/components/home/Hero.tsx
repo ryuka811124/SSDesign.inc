@@ -1,80 +1,93 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SlideIn } from "@/components/ui/SlideIn";
-import { HeroDrawing } from "./HeroDrawing";
-import figure from "../../../public/images/hero/hero-main.png";
+import { Stroke, type strokeTones } from "@/components/ui/Stroke";
+import { services } from "@/data/services";
+import { VideoBackdrop } from "./VideoBackdrop";
+import woman from "../../../public/images/hero/hero-woman.png";
+
+const looks: { tone: keyof typeof strokeTones; brush: 1 | 2 | 3 | 4 | 5; text: string }[] = [
+  { tone: "blue", brush: 1, text: "text-white" },
+  { tone: "sky", brush: 2, text: "text-ink" },
+  { tone: "deep", brush: 3, text: "text-white" },
+  { tone: "aqua", brush: 4, text: "text-ink" },
+  { tone: "blue", brush: 5, text: "text-white" },
+];
 
 /**
- * Phone: heading, figure, copy, stacked in that order.
- * Tablet and up: the figure leaves the flow and stands on the right, over the plane's edge.
+ * First view: she presents the five services. Each lower stroke starts further left,
+ * so the slanted starts line up into one long diagonal.
  */
 export function Hero() {
   return (
     <section
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden md:h-[clamp(37.5rem,100svh,72vw)]"
+      aria-labelledby="fv-title"
+      className="relative overflow-hidden border-b-2 border-blue lg:h-[clamp(35rem,calc(100svh-5rem),75vw)]"
     >
-      <div className="relative mx-auto flex h-full max-w-[100rem] flex-col pt-22 md:justify-center md:px-gutter md:pt-16">
-        <SlideIn y={18} className="relative z-10 px-gutter md:px-0">
-          <h1
-            id="hero-title"
-            className="font-en text-display font-extrabold leading-[1.02] tracking-[-0.035em] md:text-display-wide"
-          >
-            SPEED STICK
-            <br />
-            DESIGNS <span className="font-bold">inc.</span>
-          </h1>
-          <p className="mt-4 font-en text-[clamp(0.9375rem,4.2vw,1.25rem)] font-medium tracking-[0.12em] md:mt-6 md:text-[clamp(0.9375rem,1.55vw,1.625rem)]">
-            IDEAS INTO REALITY.
-          </p>
+      <VideoBackdrop />
+      <div className="px-gutter pt-8 lg:absolute lg:inset-y-0 lg:left-[48vw] lg:right-0 lg:z-10 lg:flex lg:flex-col lg:justify-center lg:p-0 lg:pr-4">
+        <h1 id="fv-title" className="text-fv font-bold leading-[1.6] lg:pl-[21%] lg:text-fv-wide">
+          あらゆるクリエイティブをつなぎ、
+          <br />
+          想いをカタチに。
+        </h1>
+
+        <SlideIn x={-28} className="pointer-events-none relative mx-auto -mt-2 h-[min(84vw,30rem)] w-fit [mask-image:linear-gradient(#000_78%,transparent)] lg:hidden">
+          <Woman />
         </SlideIn>
 
-        <div className="relative mt-5 h-[min(80vw,34rem)] md:absolute md:inset-0 md:mt-0 md:h-auto">
-          <div className="absolute inset-y-0 left-[24%] right-0 overflow-hidden bg-pale md:left-[59%] md:right-[-50vw]">
-            <HeroDrawing className="absolute inset-y-0 left-0 h-full w-full overflow-visible md:w-[42rem]" />
-          </div>
-          <SlideIn
-            x={28}
-            className="absolute bottom-0 left-1/2 h-full -translate-x-1/2 md:left-auto md:right-0 md:h-[min(88%,56vw)] md:translate-x-0 xl:right-[2%]"
-          >
-            <Image
-              src={figure}
-              alt="手のひらを差し出して微笑む、黒いジャケットの女性"
-              preload
-              sizes="(min-width: 768px) 54vw, 76vw"
-              className="h-full w-auto max-w-none"
-            />
-          </SlideIn>
+        <nav aria-label="サービス" className="relative z-10 -mt-[min(20vw,7rem)] lg:mt-7">
+          <ul className="flex flex-col gap-2 lg:gap-2.5">
+            {services.map((s, i) => (
+              <li
+                key={s.slug}
+                className="paint w-[86%] lg:w-[79%]"
+                style={{ marginLeft: `calc(var(--step) * ${4 - i})`, animationDelay: `${0.15 + i * 0.1}s` }}
+              >
+                <Link
+                  href={`/${s.slug}`}
+                  className={`relative flex h-15 items-center lg:h-[clamp(3.5rem,9.4svh,5.5rem)] ${looks[i].text}`}
+                >
+                  <Stroke brush={looks[i].brush} tone={looks[i].tone} />
+                  <span className="relative flex w-[66%] items-center justify-between gap-3 pl-[9%] lg:pl-[10%]">
+                    <span className="leading-tight">
+                      <span className="block whitespace-nowrap text-[clamp(1rem,1.75vw,1.75rem)] font-bold">{s.ja}</span>
+                      <span className="mt-0.5 block whitespace-nowrap font-en text-[0.6875rem] font-semibold lg:text-xs">{s.en}</span>
+                    </span>
+                    <ArrowRight aria-hidden className="hidden size-5 shrink-0 sm:block" strokeWidth={2} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-8 flex flex-col gap-3 pb-14 sm:flex-row lg:mt-7 lg:pb-0">
+          <Button href="#services" className="sm:min-w-52">サービスを見る</Button>
+          <Button href="/contact" variant="light" className="sm:min-w-52">お問い合わせ</Button>
         </div>
-
-        <SlideIn y={18} delay={0.08} className="relative z-10 px-gutter pb-14 pt-8 md:px-0 md:pb-0 md:pt-7">
-          <p className="text-lead font-bold leading-[1.75]">
-            あらゆるクリエイティブをつなぎ、
-            <br />
-            想いをカタチに。
-          </p>
-          <p className="mt-3 max-w-[34em] text-sm leading-[1.95] text-text-sub md:max-w-[min(38vw,27rem)]">
-            WEB・グラフィック・サイン・システム・空間デザインまで。
-            <span className="md:hidden lg:inline">
-              多彩な専門性を掛け合わせ、企画からカタチにするまでワンストップでサポートします。
-            </span>
-          </p>
-          <div className="mt-7 flex flex-col gap-3 md:max-w-60 lg:max-w-none lg:flex-row">
-            <Button href="#services" className="lg:min-w-52">サービスを見る</Button>
-            <Button href="/contact" variant="outline" className="lg:min-w-52">お問い合わせ</Button>
-          </div>
-        </SlideIn>
-
-        <a
-          href="#services"
-          className="absolute bottom-0 left-gutter z-10 hidden min-h-14 items-center gap-4 font-en text-xs font-semibold lg:[@media(min-height:720px)]:inline-flex"
-        >
-          SCROLL
-          <span aria-hidden className="relative h-px w-16 overflow-hidden bg-steel">
-            <span className="scroll-tick absolute inset-0 -translate-x-full bg-ink" />
-          </span>
-        </a>
       </div>
+
+      <SlideIn
+        x={-36}
+        className="pointer-events-none absolute bottom-0 left-0 hidden h-[min(86%,50vw)] lg:block min-[1800px]:left-[3vw]"
+      >
+        <Woman />
+      </SlideIn>
     </section>
+  );
+}
+
+function Woman() {
+  return (
+    <Image
+      src={woman}
+      alt="手のひらでサービスを紹介する、グレーのジャケットの女性"
+      loading="eager"
+      sizes="(min-width: 1024px) 52vw, 88vw"
+      className="h-full w-auto max-w-none"
+    />
   );
 }

@@ -22,15 +22,9 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
-        scrolled ? "border-line bg-paper" : "border-transparent"
-      }`}
+      className={`sticky top-0 z-40 border-b bg-white text-ink transition-colors duration-300 ${scrolled ? "border-line" : "border-white"}`}
     >
-      <div
-        className={`site-container flex items-center justify-between transition-[height] duration-300 ${
-          scrolled ? "h-16" : "h-16 lg:h-22"
-        }`}
-      >
+      <div className="site-container flex h-16 items-center justify-between lg:h-20">
         <Logo />
 
         <div className="hidden items-center gap-8 lg:flex xl:gap-10">
@@ -62,7 +56,7 @@ export function Header() {
           </a>
           <Link
             href="/contact"
-            className="inline-flex min-h-11 items-center bg-ink px-6 font-en text-[0.8125rem] font-bold tracking-[0.04em] text-white transition-colors hover:bg-[#2b2f36]"
+            className="inline-flex min-h-11 items-center bg-blue px-6 font-en text-[0.8125rem] font-bold tracking-[0.04em] text-white transition-colors hover:bg-blue-deep"
           >
             CONTACT
           </Link>

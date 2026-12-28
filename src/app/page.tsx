@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import { CompanySection } from "@/components/home/CompanySection";
 import { Hero } from "@/components/home/Hero";
-import { ServiceIndex } from "@/components/home/ServiceIndex";
+import { InformationSection } from "@/components/home/InformationSection";
+import { ServiceSection } from "@/components/home/ServiceSection";
+import { WorksSection } from "@/components/home/WorksSection";
+import { ContactBand } from "@/components/layout/ContactBand";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -8,11 +12,18 @@ export const metadata: Metadata = {
   openGraph: { title: site.title, description: site.description, url: "/" },
 };
 
+/** Landing page in the original's order: first view, service, company, information, contact. */
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <ServiceIndex />
+      <div className="on-dark relative isolate bg-navy text-white">
+        <Hero />
+        <ServiceSection />
+        <WorksSection />
+        <CompanySection />
+        <InformationSection />
+      </div>
+      <ContactBand />
     </>
   );
 }

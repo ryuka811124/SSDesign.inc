@@ -67,13 +67,13 @@ export function ServiceMenu({ item, pathname }: { item: NavItem; pathname: strin
         />
       </button>
       <div id="service-menu" hidden={!open} className="absolute -left-6 top-full w-76 pt-2">
-        <ul className="border-t-2 border-ink bg-white py-3">
+        <ul className="border-t-2 border-blue bg-white py-3">
           {services.map((s) => (
             <li key={s.slug}>
               <Link
                 href={`/${s.slug}`}
                 aria-current={pathname === `/${s.slug}` ? "page" : undefined}
-                className="flex min-h-12 items-center justify-between gap-4 px-6 text-sm font-medium hover:bg-pale aria-[current]:bg-pale"
+                className="flex min-h-12 items-center justify-between gap-4 px-6 text-sm font-medium hover:bg-ice aria-[current]:bg-ice"
               >
                 {s.ja}
                 <span aria-hidden className="font-en text-[0.6875rem] text-text-sub">{s.en}</span>

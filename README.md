@@ -12,6 +12,5 @@ npm run build
 Copy `.env.example` to `.env.local` to set the public URL. Search engines are blocked until
 `SITE_INDEXABLE=true`.
 
-Content decisions and missing material: [docs/stage-1-2.md](docs/stage-1-2.md).
-
-`src/app/[section]/page.tsx` serves holding pages for routes that are not built yet.
+Content decisions and missing material: [docs/stage-1-2.md](docs/stage-1-2.md). Current design and form
+setup: [docs/revision-1.md](docs/revision-1.md).
