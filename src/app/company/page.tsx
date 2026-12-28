@@ -19,7 +19,7 @@ export default function CompanyPage() {
         </div>
       </div>
       <div className="site-container -mt-20 md:-mt-32">
-        <Image src="/images/interior/otaru-aioicho-2.jpg" alt="内装デザインを手がけた小樽相生町のラウンジ" width={1024} height={681} loading="eager" sizes="92vw" className="aspect-[21/9] w-full object-cover" />
+        <Image src="/images/interior/otaru-aioicho-2.jpg" alt="内装デザインを手がけた小樽相生町のラウンジ" width={1024} height={681} loading="eager" sizes="(min-width: 1024px) 60rem, 92vw" className="ml-auto aspect-[21/9] w-full max-w-[60rem] object-cover" />
         <dl className="mt-12 md:mt-20">
           {companyFacts.map(([k, v]) => (
             <div key={k} className="grid gap-x-10 border-t border-line py-7 last:border-b md:grid-cols-[1fr_3fr]">

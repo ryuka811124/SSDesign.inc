@@ -23,9 +23,9 @@ export default function SystemPage() {
       </div>
       {systems.map((s, i) => (
         <section key={s.name} id={`product-${i + 1}`} aria-labelledby={`product-${i + 1}-title`} className={i ? "bg-ice" : "bg-blue text-white"}>
-          <div className="site-container grid gap-10 py-section lg:grid-cols-2 lg:gap-20">
-            <div className="self-start bg-white p-6 md:p-10 lg:sticky lg:top-28">
-              <Image src={s.image} alt={`${s.name}のパソコンとタブレットの画面`} width={692} height={670} sizes="(min-width: 1024px) 42vw, 88vw" className="w-full" />
+          <div className="site-container grid gap-10 py-section lg:grid-cols-[24rem_1fr] lg:gap-20">
+            <div className="w-full max-w-[24rem] self-start bg-white p-6 lg:sticky lg:top-28">
+              <Image src={s.image} alt={`${s.name}のパソコンとタブレットの画面`} width={692} height={670} sizes="(min-width: 432px) 21rem, 80vw" className="w-full" />
             </div>
             <div>
               <h2 id={`product-${i + 1}-title`} className="text-[clamp(1.875rem,4vw,3.5rem)] font-bold leading-tight tracking-[-0.02em]">{s.name}</h2>

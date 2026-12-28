@@ -24,7 +24,6 @@ export default async function InteriorProjectPage({ params }: Props) {
   const p = interiorProjects[i];
   const prev = interiorProjects[i - 1];
   const next = interiorProjects[i + 1];
-  const small = p.width < 1000;
   return (
     <>
       <article className="site-container pb-section pt-6">
@@ -33,16 +32,16 @@ export default async function InteriorProjectPage({ params }: Props) {
           <h1 className="text-[clamp(2.25rem,6vw,5.5rem)] font-bold leading-[1.12] tracking-[-0.03em]">{p.name}</h1>
           {p.description && <div>{p.description.map((d) => <p key={d}>{d}</p>)}</div>}
         </div>
-        <ul className={small ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" : "grid gap-4 md:grid-cols-2"}>
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {Array.from({ length: p.images }, (_, n) => (
-            <li key={n} className={!small && n % 3 === 0 ? "md:col-span-2" : ""}>
+            <li key={n}>
               <Image
                 src={interiorImage(p.slug, n + 1)}
                 alt={`${p.name}の内装写真 ${n + 1}`}
                 width={p.width}
                 height={p.height}
                 loading={n ? "lazy" : "eager"}
-                sizes={small ? "(min-width: 1024px) 30vw, 92vw" : n % 3 === 0 ? "92vw" : "(min-width: 768px) 45vw, 92vw"}
+                sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw"
                 className="w-full"
               />
             </li>

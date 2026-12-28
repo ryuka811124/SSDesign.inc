@@ -12,7 +12,7 @@ export function BannerTitle({ id, en, ja, image, alt, side = "left" }: Props) {
         <span className="text-sm font-medium md:text-base">{ja}</span>
         <span className="font-en text-[clamp(2.25rem,6vw,5.5rem)] font-extrabold leading-none tracking-[-0.01em]">{en}</span>
       </h2>
-      <Wipe className="h-[clamp(14rem,34vw,30rem)] min-w-0 flex-1">
+      <Wipe className="h-[clamp(13rem,25vw,24rem)] min-w-0 flex-1">
         <Image src={image} alt={alt} fill sizes="85vw" className="object-cover" />
       </Wipe>
     </div>

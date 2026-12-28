@@ -7,39 +7,29 @@ import { pageMeta } from "@/lib/page";
 
 export const metadata = pageMeta("/tirasi", "チラシ・ステッカー", "チラシ、メニュー表など、SPEED STICK DESIGNSが制作した印刷物の実績をご紹介します。");
 
+/** Prints hang on one line: two posters and the wider menu, all at the same height. */
 export default function PrintPage() {
-  const [beast, buyers, menu] = printWorks;
   return (
     <>
       <div className="bg-sky">
-        <div className="site-container pb-16 pt-6 md:pb-24">
+        <div className="site-container pb-section pt-6">
           <Crumbs current="チラシ・ステッカー" />
-          <h1 className="mt-6 text-[clamp(2.25rem,8vw,7.5rem)] font-bold leading-[1.1] tracking-[-0.04em]">
+          <h1 className="mt-6 text-[clamp(2.25rem,6.4vw,6rem)] font-bold leading-[1.1] tracking-[-0.04em]">
             チラシ・<wbr />ステッカー
           </h1>
-          <div className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-[1fr_1fr] lg:grid-cols-[1.15fr_1fr] lg:gap-x-20">
-            <Poster work={beast} />
-            <div className="md:pt-32"><Poster work={buyers} /></div>
-          </div>
+          <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[7fr_7fr_13.5fr] lg:gap-12">
+            {printWorks.map((w, i) => (
+              <li key={w.image} className={i === 2 ? "sm:max-lg:col-span-2" : ""}>
+                <div className={`relative overflow-hidden ${i === 2 ? "aspect-[3/2] lg:aspect-[13.5/9]" : "aspect-[7/9] max-sm:max-w-72"}`}>
+                  <Image src={w.image} alt={w.alt} fill loading="eager" sizes={i === 2 ? "(min-width: 1024px) 45vw, 92vw" : "(min-width: 1024px) 23vw, (min-width: 640px) 45vw, 18rem"} className="object-cover" />
+                </div>
+                <div className="mt-5"><WorkFacts work={w} /></div>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-      <div className="site-container grid items-center gap-8 py-section lg:grid-cols-[2fr_1fr] lg:gap-14">
-        <Image src={menu.image} alt={menu.alt} width={1024} height={683} sizes="(min-width: 1024px) 62vw, 92vw" className="w-full" />
-        <WorkFacts work={menu} />
       </div>
       <ContactBand />
     </>
-  );
-}
-
-/** One print, shown at poster proportions. */
-function Poster({ work }: { work: (typeof printWorks)[number] }) {
-  return (
-    <div>
-      <div className="relative aspect-[7/9] overflow-hidden">
-        <Image src={work.image} alt={work.alt} fill loading="eager" sizes="(min-width: 768px) 48vw, 92vw" className="object-cover" />
-      </div>
-      <div className="mt-5"><WorkFacts work={work} /></div>
-    </div>
   );
 }

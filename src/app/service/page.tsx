@@ -26,7 +26,7 @@ export default function ServicePage() {
       <ul className="overflow-hidden">
         {services.map((s, i) => (
           <li key={s.slug} className={bands[i]}>
-            <Link href={`/${s.slug}`} className="group grid md:h-64 md:grid-cols-2 lg:h-80">
+            <Link href={`/${s.slug}`} className="group grid md:h-52 md:grid-cols-[1.3fr_1fr] lg:h-60">
               <span className="flex items-center justify-between gap-6 px-gutter py-9">
                 <span>
                   <span className="block text-[clamp(1.75rem,3.6vw,3.25rem)] font-bold leading-tight">{s.ja}</span>
@@ -35,7 +35,7 @@ export default function ServicePage() {
                 <ArrowRight aria-hidden className="size-8 shrink-0 transition-transform group-hover:translate-x-2" strokeWidth={1.75} />
               </span>
               <span className="slant relative block h-52 bg-white [--slant:5rem] md:h-full">
-                <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width: 768px) 52vw, 100vw" className={s.fit === "contain" ? "object-contain p-6" : "object-cover"} />
+                <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width: 768px) 44vw, 100vw" className={s.fit === "contain" ? "object-contain p-6" : "object-cover"} />
               </span>
             </Link>
           </li>

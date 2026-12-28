@@ -16,7 +16,11 @@ export function VideoBackdrop() {
 
   const toggle = () => {
     const el = video.current;
-    if (el) void (el.paused ? el.play().catch(() => {}) : el.pause());
+    if (!el) return;
+    const start = el.paused;
+    document.documentElement.dataset.motion = start ? "on" : "off";
+    if (start) el.play().catch(() => {});
+    else el.pause();
   };
 
   return (

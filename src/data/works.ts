@@ -2,12 +2,13 @@ import type { Work } from "@/types";
 
 /** Clients, industries and production periods as published on ssdgn.info. */
 export const webWorks: Work[] = [
-  { client: "バイヤーズボックス様", category: "ホームページ", industry: "アメカジ買取専門店", period: "2ヶ月", image: "/images/works/web1.jpg", alt: "バイヤーズボックス様のホームページ画面" },
-  { client: "パワフルトレードセンター様", category: "ホームページ", industry: "設備資材買取専門店", period: "3ヶ月", image: "/images/works/web2.jpg", alt: "パワフルトレードセンター様のホームページ画面" },
-  { client: "沙羅曼蛇羅様", category: "ホームページ", industry: "レトロゲーム買取専門店", period: "4ヶ月", image: "/images/works/web3.jpg", alt: "沙羅曼蛇羅様のホームページ画面" },
-  { client: "札幌除雪機買取センター様", category: "ホームページ", industry: "除雪機買取専門店", period: "2ヶ月", image: "/images/works/web4.jpg", alt: "札幌除雪機買取センター様のホームページ画面" },
-  { client: "ナカムラ除雪機販売店様", category: "ホームページ", industry: "中古除雪機販売専門店", period: "4ヶ月", image: "/images/works/web5.jpg", alt: "ナカムラ除雪機販売店様のホームページ画面" },
-  { client: "クラベル様", category: "ホームページ", industry: "飲食店", period: "3ヶ月", image: "/images/works/web6.jpg", alt: "クラベル様のホームページ画面" },
+  { client: "バイヤーズボックス様", category: "ホームページ", industry: "アメカジ買取専門店", period: "2ヶ月", image: "/images/works/web1.jpg", url: "https://buyersbox.jp/home-buying/", alt: "バイヤーズボックス様のホームページ画面" },
+  { client: "パワフルトレードセンター様", category: "ホームページ", industry: "設備資材買取専門店", period: "3ヶ月", image: "/images/works/web2.jpg", url: "https://www.buyersbox.co.jp/", alt: "パワフルトレードセンター様のホームページ画面" },
+  { client: "沙羅曼蛇羅様", category: "ホームページ", industry: "レトロゲーム買取専門店", period: "4ヶ月", image: "/images/works/web3.jpg", url: "https://powerful-game.com/", alt: "沙羅曼蛇羅様のホームページ画面" },
+  { client: "札幌除雪機買取センター様", category: "ホームページ", industry: "除雪機買取専門店", period: "2ヶ月", image: "/images/works/web4.jpg", url: "https://josetsuki.biz/", alt: "札幌除雪機買取センター様のホームページ画面" },
+  { client: "ナカムラ除雪機販売店様", category: "ホームページ", industry: "中古除雪機販売専門店", period: "4ヶ月", image: "/images/works/web5.jpg", url: "https://hondajosetsuki.work/", alt: "ナカムラ除雪機販売店様のホームページ画面" },
+  { client: "クラベル様", category: "ホームページ", industry: "飲食店", period: "3ヶ月", image: "/images/works/web6.jpg", url: "https://kulabel.fun/#section-2", alt: "クラベル様のホームページ画面" },
+  // ssdgn.info links this one to hotelsecret.host, which is now a parked domain (checked 2026-12-28).
   { client: "ブレークアウト様", category: "ホームページ", industry: "民泊運営代行会社", period: "3ヶ月", image: "/images/works/web7.jpg", alt: "ブレークアウト様のホームページ画面" },
 ];
 

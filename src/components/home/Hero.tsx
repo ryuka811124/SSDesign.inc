@@ -1,23 +1,22 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SlideIn } from "@/components/ui/SlideIn";
-import { Stroke, type strokeTones } from "@/components/ui/Stroke";
 import { services } from "@/data/services";
+import { LivingFigure } from "./LivingFigure";
+import { ServiceShape } from "./ServiceShape";
 import { VideoBackdrop } from "./VideoBackdrop";
-import woman from "../../../public/images/hero/hero-woman.png";
 
-const looks: { tone: keyof typeof strokeTones; brush: 1 | 2 | 3 | 4 | 5; text: string }[] = [
-  { tone: "blue", brush: 1, text: "text-white" },
-  { tone: "sky", brush: 2, text: "text-ink" },
-  { tone: "deep", brush: 3, text: "text-white" },
-  { tone: "aqua", brush: 4, text: "text-ink" },
-  { tone: "blue", brush: 5, text: "text-white" },
+const looks = [
+  { color: "#0b6bff", brush: 1, text: "text-white" },
+  { color: "#12b5ff", brush: 2, text: "text-ink" },
+  { color: "#0a4fe0", brush: 3, text: "text-white" },
+  { color: "#35cbff", brush: 4, text: "text-ink" },
+  { color: "#0b6bff", brush: 5, text: "text-white" },
 ];
 
 /**
- * First view: she presents the five services. Each lower stroke starts further left,
+ * First view: she presents the five services. Each lower shape starts further left,
  * so the slanted starts line up into one long diagonal.
  */
 export function Hero() {
@@ -34,11 +33,11 @@ export function Hero() {
           想いをカタチに。
         </h1>
 
-        <SlideIn x={-28} className="pointer-events-none relative mx-auto -mt-2 h-[min(84vw,30rem)] w-fit [mask-image:linear-gradient(#000_78%,transparent)] lg:hidden">
-          <Woman />
+        <SlideIn x={-28} className="pointer-events-none relative mx-auto mt-1 h-[min(74vw,28rem)] w-fit [mask-image:linear-gradient(#000_62%,transparent_86%)] lg:hidden">
+          <LivingFigure />
         </SlideIn>
 
-        <nav aria-label="サービス" className="relative z-10 -mt-[min(20vw,7rem)] lg:mt-7">
+        <nav aria-label="サービス" className="relative z-10 -mt-[min(10vw,3.75rem)] lg:mt-7">
           <ul className="flex flex-col gap-2 lg:gap-2.5">
             {services.map((s, i) => (
               <li
@@ -50,8 +49,8 @@ export function Hero() {
                   href={`/${s.slug}`}
                   className={`relative flex h-15 items-center lg:h-[clamp(3.5rem,9.4svh,5.5rem)] ${looks[i].text}`}
                 >
-                  <Stroke brush={looks[i].brush} tone={looks[i].tone} />
-                  <span className="relative flex w-[66%] items-center justify-between gap-3 pl-[9%] lg:pl-[10%]">
+                  <ServiceShape color={looks[i].color} brush={looks[i].brush} number={s.number} />
+                  <span className="relative flex w-[67%] items-center justify-between gap-3 pl-[19%]">
                     <span className="leading-tight">
                       <span className="block whitespace-nowrap text-[clamp(1rem,1.75vw,1.75rem)] font-bold">{s.ja}</span>
                       <span className="mt-0.5 block whitespace-nowrap font-en text-[0.6875rem] font-semibold lg:text-xs">{s.en}</span>
@@ -72,22 +71,10 @@ export function Hero() {
 
       <SlideIn
         x={-36}
-        className="pointer-events-none absolute bottom-0 left-0 hidden h-[min(86%,50vw)] lg:block min-[1800px]:left-[3vw]"
+        className="pointer-events-none absolute bottom-0 -left-[2vw] hidden h-[min(86%,42vw)] lg:block min-[1800px]:left-0"
       >
-        <Woman />
+        <LivingFigure />
       </SlideIn>
     </section>
-  );
-}
-
-function Woman() {
-  return (
-    <Image
-      src={woman}
-      alt="手のひらでサービスを紹介する、グレーのジャケットの女性"
-      loading="eager"
-      sizes="(min-width: 1024px) 52vw, 88vw"
-      className="h-full w-auto max-w-none"
-    />
   );
 }

@@ -85,6 +85,28 @@ a:hover > .stroke,
 a:focus-visible > .stroke {
   transform: scaleX(1.05);
 }
+/* First-view service shapes: white front band, blue body fading to nothing. */
+.service-band {
+  clip-path: polygon(4.6% 0, 15.6% 0, 11% 100%, 0 100%);
+  transition: clip-path 0.35s var(--ease-out-soft);
+}
+.service-body {
+  clip-path: polygon(16.8% 0, 100% 0, 100% 100%, 12.2% 100%);
+  mask:
+    var(--brush) 0 0 / 100% 100% no-repeat,
+    linear-gradient(90deg, #000 60%, rgb(0 0 0 / 0.5) 80%, transparent 97%);
+  mask-composite: intersect;
+  transition: filter 0.35s;
+}
+a:hover .service-band,
+a:focus-visible .service-band {
+  clip-path: polygon(4.6% 0, 16.9% 0, 12.3% 100%, 0 100%);
+}
+a:hover .service-body,
+a:focus-visible .service-body {
+  filter: brightness(1.18);
+}
+
 .paint {
   animation: paint 0.7s var(--ease-out-soft) backwards;
 }

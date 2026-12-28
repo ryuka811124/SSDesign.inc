@@ -20,6 +20,8 @@ export type Work = {
   period: string;
   image: string;
   alt: string;
+  /** The client's live website, as linked from ssdgn.info. */
+  url?: string;
 };
 
 export type InteriorProject = {
