@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   robots: site.indexable ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#030b1e" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

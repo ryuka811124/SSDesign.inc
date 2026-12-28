@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <div className="on-dark relative isolate bg-navy text-white">
+      <div className="on-dark relative isolate -mt-[calc(4rem+1px)] bg-navy text-white lg:-mt-[calc(5rem+1px)]">
         <Hero />
         <ServiceSection />
         <WorksSection />

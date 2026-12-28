@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HoverVeil } from "@/components/ui/HoverVeil";
 import { Wipe } from "@/components/ui/Wipe";
 
 const picks = [
@@ -22,7 +23,8 @@ export function WorksSection() {
             <li key={w.href}>
               <Link href={w.href} className="group block">
                 <Wipe className="aspect-square">
-                  <Image src={w.image} alt="" fill sizes="(min-width: 1024px) 40vw, 80vw" className={`object-cover transition-transform duration-500 group-hover:scale-[1.03] ${w.position ?? ""}`} />
+                  <Image src={w.image} alt="" fill sizes="(min-width: 1024px) 40vw, 80vw" className={`zoom object-cover ${w.position ?? ""}`} />
+                  <HoverVeil />
                 </Wipe>
                 <span className="mt-3 block">
                   <span className="block text-lg font-bold leading-snug group-hover:text-blue">{w.title}</span>

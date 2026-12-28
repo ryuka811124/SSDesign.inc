@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { StrokeLink } from "@/components/ui/StrokeLink";
+import { Button } from "@/components/ui/Button";
+import { HoverVeil } from "@/components/ui/HoverVeil";
 import { Wipe } from "@/components/ui/Wipe";
 import { formatDate, news } from "@/data/news";
 
@@ -17,7 +18,8 @@ export function InformationSection() {
             <li key={n.slug}>
               <Link href={`/news/${n.slug}`} className="group block">
                 <Wipe className="aspect-[3/2]">
-                  <Image src={n.images[0]} alt="" fill sizes="(min-width: 768px) 31vw, 92vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <Image src={n.images[0]} alt="" fill sizes="(min-width: 768px) 31vw, 92vw" className="zoom object-cover" />
+                  <HoverVeil />
                 </Wipe>
                 <time dateTime={n.date} className="mt-4 block font-en text-sm font-semibold text-aqua">{formatDate(n.date)}</time>
                 <span className="font-bold">[{n.category}] {n.title}</span>
@@ -25,7 +27,7 @@ export function InformationSection() {
             </li>
           ))}
         </ul>
-        <div className="mt-12"><StrokeLink href="/news" brush={4}>お知らせ一覧</StrokeLink></div>
+        <div className="mt-12"><Button href="/news" variant="light" size="lg">お知らせ一覧</Button></div>
       </div>
     </section>
   );

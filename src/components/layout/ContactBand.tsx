@@ -1,4 +1,4 @@
-import { StrokeLink } from "@/components/ui/StrokeLink";
+import { Button } from "@/components/ui/Button";
 
 /** Closes every page except the contact page, as on the original site. */
 export function ContactBand() {
@@ -14,7 +14,7 @@ export function ContactBand() {
             はじめてお問い合わせする方も、まずはスピードスティックデザインまでお気軽にご相談ください。ご予算に合わせて様々な角度からご提案させていただきます。
           </p>
         </div>
-        <StrokeLink href="/contact" brush={1}>お問い合わせはこちら</StrokeLink>
+        <Button href="/contact" size="lg" className="lg:justify-self-end">お問い合わせはこちら</Button>
       </div>
     </section>
   );

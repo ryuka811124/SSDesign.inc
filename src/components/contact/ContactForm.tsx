@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { ActionButton } from "@/components/ui/Button";
 import { type Inquiry, type InquiryInput, inquiryCategories, inquirySchema } from "@/lib/validation";
 
 type Step = "input" | "confirm" | "done";
@@ -24,7 +25,6 @@ const failures: Record<string, string> = {
 const failed = "送信できませんでした。入力内容はこの画面に残っています。時間をおいて、もう一度お試しください。";
 
 const field = "w-full border border-text-sub/60 bg-white px-4 py-3 text-base aria-[invalid=true]:border-[#c4162a] aria-[invalid=true]:border-2";
-const primary = "min-h-14 bg-blue px-10 font-bold text-white hover:bg-blue-deep disabled:opacity-60";
 
 export function ContactForm() {
   const [step, setStep] = useState<Step>("input");
@@ -85,8 +85,8 @@ export function ContactForm() {
         </dl>
         <p role="alert" className="mt-5 font-bold text-[#c4162a] empty:hidden">{error}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <button type="button" onClick={send} disabled={sending} className={primary}>{sending ? "送信しています" : "この内容で送信する"}</button>
-          <button type="button" onClick={() => { setError(""); setStep("input"); }} disabled={sending} className="min-h-14 border border-blue px-10 font-bold text-blue hover:bg-ice">入力画面に戻る</button>
+          <ActionButton type="button" onClick={send} disabled={sending}>{sending ? "送信しています" : "この内容で送信する"}</ActionButton>
+          <button type="button" onClick={() => { setError(""); setStep("input"); }} disabled={sending} className="link-line min-h-14 px-6 font-bold text-blue">入力画面に戻る</button>
         </div>
       </div>
     );
@@ -131,7 +131,7 @@ export function ContactForm() {
       <p className="text-sm">
         <Link href="/privacy" className="text-blue underline underline-offset-4">プライバシーポリシー</Link>をご確認のうえ、お進みください。
       </p>
-      <button type="submit" className={`${primary} w-full sm:w-auto`}>入力内容を確認する</button>
+      <ActionButton type="submit" size="lg">入力内容を確認する</ActionButton>
     </form>
   );
 }

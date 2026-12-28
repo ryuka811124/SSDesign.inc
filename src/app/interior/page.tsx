@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactBand } from "@/components/layout/ContactBand";
 import { Crumbs } from "@/components/ui/Crumbs";
+import { HoverVeil } from "@/components/ui/HoverVeil";
 import { interiorImage, interiorProjects } from "@/data/interior";
 import { pageMeta } from "@/lib/page";
 
@@ -25,8 +26,9 @@ export default function InteriorPage() {
           {interiorProjects.map((p) => (
             <li key={p.slug}>
               <Link href={`/interior/${p.slug}`} className="group block">
-                <span className="block overflow-hidden">
-                  <Image src={interiorImage(p.slug)} alt="" width={p.width} height={p.height} sizes="(min-width: 1024px) 28vw, 45vw" className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                <span className="relative block overflow-hidden">
+                  <Image src={interiorImage(p.slug)} alt="" width={p.width} height={p.height} sizes="(min-width: 1024px) 28vw, 45vw" className="aspect-[3/2] zoom w-full object-cover" />
+                  <HoverVeil />
                 </span>
                 <span className="mt-3 block font-bold leading-snug group-hover:text-aqua md:text-lg">{p.name}</span>
               </Link>

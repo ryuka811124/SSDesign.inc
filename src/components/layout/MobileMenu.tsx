@@ -22,22 +22,22 @@ export function MobileMenu({ pathname }: { pathname: string }) {
   }, []);
 
   return (
-    <div className="lg:hidden">
+    <div className="flex lg:hidden">
       <button
         type="button"
         aria-label="メニューを開く"
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
-        className="-mr-2.5 grid size-12 place-content-center gap-[7px]"
+        className="-mr-2.5 grid size-12 place-content-center gap-[7px] self-center"
       >
-        <span aria-hidden className="h-0.5 w-7 bg-ink" />
-        <span aria-hidden className="h-0.5 w-7 bg-ink" />
+        <span aria-hidden className="h-0.5 w-7 -skew-x-[17deg] bg-white" />
+        <span aria-hidden className="ml-2 h-0.5 w-5 -skew-x-[17deg] bg-aqua" />
       </button>
 
       <dialog
         ref={dialog}
         aria-label="メニュー"
-        className="menu m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-paper text-ink"
+        className="menu on-dark m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-navy text-white"
       >
         <div className="site-container flex h-16 items-center justify-between">
           <Logo onClick={close} />
@@ -51,17 +51,17 @@ export function MobileMenu({ pathname }: { pathname: string }) {
           </button>
         </div>
         <nav aria-label="モバイルナビゲーション" className="site-container pb-12 pt-4">
-          <ul className="border-t border-line">
+          <ul className="border-t border-line-dark">
             {mainNav.map((item) => (
-              <li key={item.href} className="border-b border-line">
+              <li key={item.href} className="border-b border-line-dark">
                 <Link
                   href={item.href}
                   onClick={close}
                   aria-current={pathname === item.href ? "page" : undefined}
-                  className="flex min-h-16 items-center justify-between"
+                  className="group flex min-h-16 items-center justify-between aria-[current]:text-aqua"
                 >
                   <span className="font-en text-2xl font-bold">{item.label}</span>
-                  <span className="text-[0.8125rem] text-text-sub">{item.ja}</span>
+                  <span className="text-[0.8125rem] text-mist">{item.ja}</span>
                 </Link>
                 {item.hasServices && (
                   <ul className="grid gap-x-6 pb-4 min-[375px]:grid-cols-2">
@@ -82,11 +82,11 @@ export function MobileMenu({ pathname }: { pathname: string }) {
             ))}
           </ul>
           <div className="mt-8" onClick={close}>
-            <Button href="/contact" className="w-full">お問い合わせ</Button>
+            <Button href="/contact" variant="bright" className="w-full">お問い合わせ</Button>
           </div>
           <a
             href={myPageUrl}
-            className="mt-4 inline-flex min-h-11 items-center gap-1 font-en text-sm font-medium text-text-sub"
+            className="mt-4 inline-flex min-h-11 items-center gap-1 font-en text-sm font-medium text-mist"
           >
             MY PAGE
             <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.75} />

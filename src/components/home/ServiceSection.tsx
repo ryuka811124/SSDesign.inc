@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { HoverVeil } from "@/components/ui/HoverVeil";
 import { Wipe } from "@/components/ui/Wipe";
 import { services } from "@/data/services";
 import { BannerTitle } from "./BannerTitle";
@@ -26,8 +27,9 @@ export function ServiceSection() {
                     alt={s.imageAlt}
                     fill
                     sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw"
-                    className={`transition-transform duration-500 group-hover:scale-[1.03] ${s.fit === "contain" ? "bg-white object-contain p-4" : "object-cover"}`}
+                    className={`zoom ${s.fit === "contain" ? "bg-white object-contain p-4" : "object-cover"}`}
                   />
+                  <HoverVeil />
                 </Wipe>
                 <span className="mt-4 flex items-center justify-between gap-4">
                   <span>

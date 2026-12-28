@@ -1,4 +1,4 @@
-import { StrokeLink } from "@/components/ui/StrokeLink";
+import { Button } from "@/components/ui/Button";
 import { companyFacts } from "@/data/company";
 import { BannerTitle } from "./BannerTitle";
 
@@ -22,7 +22,7 @@ export function CompanySection() {
               </div>
             ))}
           </dl>
-          <div className="mt-10"><StrokeLink href="/company" brush={2}>会社概要を見る</StrokeLink></div>
+          <div className="mt-10"><Button href="/company" variant="light" size="lg">会社概要を見る</Button></div>
         </div>
       </div>
     </section>

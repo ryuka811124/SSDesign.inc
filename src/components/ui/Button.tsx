@@ -1,24 +1,45 @@
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+/** bg, border and text at rest; then the leading edge, the fill and the text on hover. */
 const variants = {
-  solid: "border-blue bg-blue text-white hover:border-blue-deep hover:bg-blue-deep",
-  outline: "border-blue text-blue hover:bg-blue hover:text-white",
-  light: "border-white text-white hover:bg-white hover:text-ink",
-};
+  solid: ["var(--color-blue)", "var(--color-blue)", "#fff", "var(--color-aqua)", "var(--color-navy)", "#fff"],
+  bright: ["var(--color-blue)", "var(--color-blue)", "#fff", "var(--color-aqua)", "#fff", "var(--color-ink)"],
+  outline: ["transparent", "var(--color-blue)", "var(--color-blue)", "var(--color-aqua)", "var(--color-blue)", "#fff"],
+  light: ["rgb(3 11 30 / 0.35)", "rgb(255 255 255 / 0.7)", "#fff", "var(--color-aqua)", "#fff", "var(--color-ink)"],
+} as const;
 
-type Props = { href: string; children: React.ReactNode; variant?: keyof typeof variants; className?: string };
+type Look = { children: ReactNode; variant?: keyof typeof variants; size?: "md" | "lg"; className?: string };
 
-export function Button({ href, children, variant = "solid", className = "" }: Props) {
+function look({ variant = "solid", size = "md", className = "" }: Omit<Look, "children">) {
+  const [bg, bd, fg, lead, fill, on] = variants[variant];
+  return {
+    className: `btn ${size === "lg" ? "btn-lg" : ""} ${className}`,
+    style: { "--bg": bg, "--bd": bd, "--fg": fg, "--lead": lead, "--fill": fill, "--on": on } as CSSProperties,
+  };
+}
+
+function Face({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <span aria-hidden className="btn-plate" />
+      <span>{children}</span>
+      <span aria-hidden className="btn-arrow">
+        <ArrowRight strokeWidth={1.75} />
+        <ArrowRight strokeWidth={1.75} />
+      </span>
+    </>
+  );
+}
+
+/** A slanted plate, as in the first view's service shapes. On hover two planes sweep across it. */
+export function Button({ href, children, ...rest }: Look & { href: string }) {
   // In-page links stay native: the router ignores a second click on the same hash.
   const Tag = href.startsWith("#") ? "a" : Link;
-  return (
-    <Tag
-      href={href}
-      className={`group inline-flex min-h-14 items-center justify-between gap-8 border px-6 text-[0.9375rem] font-bold leading-none transition-colors duration-200 ${variants[variant]} ${className}`}
-    >
-      {children}
-      <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
-    </Tag>
-  );
+  return <Tag href={href} {...look(rest)}><Face>{children}</Face></Tag>;
+}
+
+export function ActionButton({ children, variant, size, className, ...rest }: Look & ComponentProps<"button">) {
+  return <button {...rest} {...look({ variant, size, className })}><Face>{children}</Face></button>;
 }

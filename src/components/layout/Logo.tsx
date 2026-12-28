@@ -1,16 +1,16 @@
 import Link from "next/link";
 
-/** Typographic wordmark. The original logo artwork has not been supplied (docs/stage-1-2.md). */
+/** Typographic wordmark for the header, menu and footer. The full emblem is on the contact page. */
 export function Logo({ onClick }: { onClick?: () => void }) {
   return (
     <Link
       href="/"
       onClick={onClick}
       aria-label="SPEED STICK DESIGNS inc. ホーム"
-      className="flex items-center gap-2.5 whitespace-nowrap py-2 font-en leading-none"
+      className="group flex items-center gap-3 whitespace-nowrap py-2 font-en leading-none"
     >
-      <span className="text-[1.0625rem] font-extrabold tracking-[-0.01em]">SPEED STICK</span>
-      <span aria-hidden className="h-5 w-[3px] rotate-[24deg] bg-sky" />
+      <span className="text-[1.125rem] font-extrabold tracking-[-0.01em]">SPEED STICK</span>
+      <span aria-hidden className="h-6 w-[3px] -skew-x-[17deg] bg-aqua transition-transform duration-500 group-hover:scale-y-150" />
       <span className="text-[0.8125rem] font-medium">DESIGNS inc.</span>
     </Link>
   );

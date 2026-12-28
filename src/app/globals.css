@@ -78,33 +78,30 @@
 /* Parallelogram with a clean slanted start and a dry-brush end. The art stretches to its box. */
 .stroke {
   mask: var(--brush) 0 0 / 100% 100% no-repeat;
-  transform-origin: left;
-  transition: transform 0.45s var(--ease-out-soft);
 }
-a:hover > .stroke,
-a:focus-visible > .stroke {
-  transform: scaleX(1.05);
+/* First-view service shapes: white front band, blue body fading to nothing.
+   On hover the band widens and the colour runs further before it dissolves. */
+@property --solid {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 60%;
 }
-/* First-view service shapes: white front band, blue body fading to nothing. */
 .service-band {
   clip-path: polygon(4.6% 0, 15.6% 0, 11% 100%, 0 100%);
-  transition: clip-path 0.35s var(--ease-out-soft);
+  transition: clip-path 0.55s var(--ease-out-soft);
 }
 .service-body {
   clip-path: polygon(16.8% 0, 100% 0, 100% 100%, 12.2% 100%);
   mask:
     var(--brush) 0 0 / 100% 100% no-repeat,
-    linear-gradient(90deg, #000 60%, rgb(0 0 0 / 0.5) 80%, transparent 97%);
+    linear-gradient(90deg, #000 var(--solid), rgb(0 0 0 / 0.5) calc(var(--solid) + 20%), transparent calc(var(--solid) + 37%));
   mask-composite: intersect;
-  transition: filter 0.35s;
+  transition:
+    --solid 0.6s var(--ease-out-soft),
+    clip-path 0.55s var(--ease-out-soft);
 }
-a:hover .service-band,
-a:focus-visible .service-band {
-  clip-path: polygon(4.6% 0, 16.9% 0, 12.3% 100%, 0 100%);
-}
-a:hover .service-body,
-a:focus-visible .service-body {
-  filter: brightness(1.18);
+.service-text {
+  transition: translate 0.55s var(--ease-out-soft);
 }
 
 .paint {
@@ -199,31 +196,310 @@ dialog.menu[open] {
   }
 }
 
-@layer components {
-  .nav-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-family: var(--font-en);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+/* Buttons: a slanted plate. Two planes cross it on hover, entering left and leaving right. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 3.5rem;
+  padding-inline: 1.75rem 1.375rem;
+  color: var(--fg);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  transition: color 0.3s 0.12s;
+}
+.btn-lg {
+  width: 100%;
+  max-width: 27rem;
+  min-height: 5rem;
+  padding-inline: 2.25rem 2rem;
+  font-size: 1.0625rem;
+}
+.btn:disabled {
+  opacity: 0.6;
+}
+.btn-plate {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  transform: skewX(-17deg);
+  border: 1px solid var(--bd);
+  background: var(--bg);
+}
+.btn-plate::before,
+.btn-plate::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: var(--lead);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.2, 1) 0.07s;
+}
+.btn-plate::after {
+  background: var(--fill);
+  transition-delay: 0s;
+}
+.btn-arrow {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 2.375rem;
+  height: 1.25rem;
+}
+.btn-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0.25rem;
+  width: 1px;
+  transform: skewX(-17deg);
+  background: currentColor;
+  opacity: 0.45;
+}
+.btn-arrow-plain {
+  width: 1.25rem;
+}
+.btn-arrow-plain::before {
+  content: none;
+}
+.btn-arrow svg {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: translate 0.5s var(--ease-out-soft);
+}
+.btn-arrow svg:last-child {
+  translate: -2.5rem 0;
+}
+
+/* Header contact block: flush with the screen edge, with the service shapes' white front band. */
+.head-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  padding: 0 clamp(1.25rem, 3vw, 3rem) 0 clamp(2.75rem, 4.4vw, 4rem);
+}
+.head-cta-plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: polygon(1.5rem 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(107deg, #fff 0 calc(1.5rem + 2px), transparent 0 calc(1.5rem + 8px), var(--color-blue) 0);
+}
+.head-cta-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0 -2rem 0 calc(0.75rem + 8px);
+  background: var(--color-blue-deep);
+  transform: skewX(-17deg) scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+/* Linked pictures: slow zoom, a navy veil, a frame that draws itself and a slanted tag. */
+.zoom {
+  transition: scale 1.1s var(--ease-out-soft);
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  pointer-events: none;
+}
+.veil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(20deg, rgb(3 11 30 / 0.85), rgb(3 11 30 / 0.2) 75%);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.veil-frame {
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  clip-path: inset(100% 100% 0 0);
+  transition: clip-path 0.7s var(--ease-out-soft);
+}
+.veil-tag {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.25rem;
+  padding: 0.5rem 1.25rem 0.5rem 1.5rem;
+  background: var(--color-blue);
+  transform: translateX(-120%) skewX(-17deg);
+  transition: transform 0.55s var(--ease-out-soft);
+}
+.veil-tag > span {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: skewX(17deg);
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+/* A slanted plane that crosses a full-width row. */
+.sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0 -3rem;
+  background: var(--sweep, rgb(255 255 255 / 0.14));
+  transform: skewX(-17deg) scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.link-line {
+  background: linear-gradient(currentColor, currentColor) 100% calc(50% + 0.85em) / 0 1px no-repeat;
+  transition: background-size 0.45s var(--ease-out-soft);
+}
+
+.mega:not([hidden]) {
+  animation: mega 0.45s var(--ease-out-soft);
+}
+@keyframes mega {
+  from {
+    clip-path: inset(0 0 100% 0);
   }
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0.5rem;
-    height: 2px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s var(--ease-out-soft);
+  to {
+    clip-path: inset(0);
   }
-  .nav-link:hover::after,
-  .nav-link[aria-current]::after {
+}
+
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    color: var(--on);
+  }
+  .btn:not(:disabled):hover .btn-plate::before {
     transform: scaleX(1);
+    transform-origin: left;
+    transition-delay: 0s;
   }
+  .btn:not(:disabled):hover .btn-plate::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition-delay: 0.09s;
+  }
+  .btn:not(:disabled):hover .btn-arrow svg:first-child {
+    translate: 2.5rem 0;
+  }
+  .btn:not(:disabled):hover .btn-arrow svg:last-child {
+    translate: 0 0;
+  }
+  .head-cta:hover .btn-arrow svg:first-child {
+    translate: 2.5rem 0;
+  }
+  .head-cta:hover .btn-arrow svg:last-child {
+    translate: 0 0;
+  }
+  .head-cta:hover .head-cta-plate::after {
+    transform: skewX(-17deg) scaleX(1);
+    transform-origin: left;
+  }
+  .group:hover .zoom {
+    scale: 1.07;
+  }
+  .group:hover .veil::before {
+    opacity: 1;
+  }
+  .group:hover .veil-frame {
+    clip-path: inset(0);
+  }
+  .group:hover .veil-tag {
+    transform: skewX(-17deg);
+  }
+  .sweep:hover::before {
+    transform: skewX(-17deg) scaleX(1);
+    transform-origin: left;
+  }
+  .link-line:hover {
+    background-position-x: 0;
+    background-size: 100% 1px;
+  }
+  .paint a:hover .service-band {
+    clip-path: polygon(4.6% 0, 19.6% 0, 15% 100%, 0 100%);
+  }
+  .paint a:hover .service-body {
+    --solid: 74%;
+    clip-path: polygon(20.8% 0, 100% 0, 100% 100%, 16.2% 100%);
+  }
+  .paint a:hover .service-text {
+    translate: 4% 0;
+  }
+}
+/* Keyboard focus gets the same treatment. */
+.btn:focus-visible {
+  color: var(--on);
+}
+.btn:focus-visible .btn-plate::before {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition-delay: 0s;
+}
+.btn:focus-visible .btn-plate::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition-delay: 0.09s;
+}
+.btn:focus-visible .btn-arrow svg:first-child {
+  translate: 2.5rem 0;
+}
+.btn:focus-visible .btn-arrow svg:last-child {
+  translate: 0 0;
+}
+.head-cta:focus-visible .btn-arrow svg:first-child {
+  translate: 2.5rem 0;
+}
+.head-cta:focus-visible .btn-arrow svg:last-child {
+  translate: 0 0;
+}
+.head-cta:focus-visible .head-cta-plate::after {
+  transform: skewX(-17deg) scaleX(1);
+  transform-origin: left;
+}
+.group:focus-visible .zoom {
+  scale: 1.07;
+}
+.group:focus-visible .veil::before {
+  opacity: 1;
+}
+.group:focus-visible .veil-frame {
+  clip-path: inset(0);
+}
+.group:focus-visible .veil-tag {
+  transform: skewX(-17deg);
+}
+.sweep:focus-visible::before {
+  transform: skewX(-17deg) scaleX(1);
+  transform-origin: left;
+}
+.link-line:focus-visible {
+  background-position-x: 0;
+  background-size: 100% 1px;
+}
+.paint a:focus-visible .service-band {
+  clip-path: polygon(4.6% 0, 19.6% 0, 15% 100%, 0 100%);
+}
+.paint a:focus-visible .service-body {
+  --solid: 74%;
+  clip-path: polygon(20.8% 0, 100% 0, 100% 100%, 16.2% 100%);
+}
+.paint a:focus-visible .service-text {
+  translate: 4% 0;
 }
 
 :root {

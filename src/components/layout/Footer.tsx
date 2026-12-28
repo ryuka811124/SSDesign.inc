@@ -38,7 +38,7 @@ function FooterList({ title, links }: { title: string; links: string[][] }) {
       <ul className="mt-3">
         {links.map(([href, label]) => (
           <li key={href}>
-            <Link href={href} className="inline-flex min-h-11 items-center hover:text-aqua">{label}</Link>
+            <Link href={href} className="link-line inline-flex min-h-11 items-center transition-colors hover:text-aqua">{label}</Link>
           </li>
         ))}
       </ul>
